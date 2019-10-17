@@ -37,10 +37,49 @@ Several functions are available at profile level to provide access to the differ
 ```
 philip = profile(profile_web_address)
 
-philip
-philip
-philip
-philip
-philip
+#Basic information as Name, Surname, Gender and if the person is living or not
+philip.getName()
+philip.getSurname()
+philip.getGender()
+philip.getLiving()
+
+#The internal ID of the profile (used by the code as internal reference)
+philip.get_id()
+
+#Commnents on the profile
+philip.getComments()
+
+#The way event (like birth) is stored is in a dictionary containing the location of such event and the date of the event
+#All events of hte profile can be accessed, as well an specific one or the location of an specific event
+# Event name supprted today are: birth, death, burial, marriage, residence, baptism
+philip.getEvents()
+philip.get_specific_event(event_name)
+philip.get_location_event(event_name)
+
+```
+### Accessing more profiles
+
+Essentially the basic access to a profile has been described above, however, when navigating inside Geni it is needed to be able to access to the different family.
+In this case, there is a wrapper to the Geni database, in this case is easier to first access the wrapper
+
+```
+from pyGeni import set_token
+from pyGeni.interface_geni_database import geni_database_interface
+
+My_token = "Include your Geni key here"
+
+db_geni = geni_database_interface()
+
+philip = db_geni.get_profile_by_ID(Profile_web_address)
+
 ```
 
+Afterwards, it is possible to access to all releated family of such profile
+
+```
+db_geni.get_all_children(Profile_web_address)
+db_geni.get_father_from_child(Profile_web_address)
+db_geni.get_mother_from_child(Profile_web_address)
+db_geni.get_parents_from_child(Profile_web_address)
+```
+All functions will give 2 results, the first output are the internal ID of Geni (that you can use to access the profile) and the second output is the a "geni profile" instance of the profile 
