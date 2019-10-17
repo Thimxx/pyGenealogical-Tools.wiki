@@ -83,3 +83,20 @@ db_geni.get_mother_from_child(Profile_web_address)
 db_geni.get_parents_from_child(Profile_web_address)
 ```
 All functions will give 2 results, the first output are the internal ID of Geni (that you can use to access the profile) and the second output is the a "geni profile" instance of the profile 
+
+### How to test without jeopardizing the public database
+
+There is a sandbox available in Geni which is used for testing of this sofware. I do encourage to use such database for testing, as it is not a production environment. In order to access the Sandbox just do the following (after creating your own account in the Sandbox, of course):
+
+```
+from pyGeni import set_token, update_geni_address
+
+update_geni_address("https://sandbox.geni.com")
+
+#Different token is used for sandbox and geni production
+My_sandbox_token = "Include your Geni key here"
+
+```
+
+The token for the sandbox is different from the one used in the production enviroment, just use [this following link](https://sandbox.geni.com/platform/developer/api_explorer)
+
