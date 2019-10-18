@@ -9,7 +9,7 @@ from pyGeni import set_token
 
 My_token = "Include your Geni key here"
 
-set_token(GENI_KEY)
+set_token(My_token)
 
 ```
 ### Obtain a single profile
@@ -26,7 +26,7 @@ My_token = "Include your Geni key here"
 
 Profile_web_address = "https://www.geni.com/people/Felipe-IV-el-Grande-rey-de-Espa%C3%B1a-y-Portugal/6000000000837888160"
 
-set_token(GENI_KEY)
+set_token(My_token)
 #Now the profile will be philip
 philip = profile(profile_web_address)
 ```
@@ -67,7 +67,7 @@ from pyGeni import set_token
 from pyGeni.interface_geni_database import geni_database_interface
 
 My_token = "Include your Geni key here"
-
+set_token(My_token)
 db_geni = geni_database_interface()
 
 philip = db_geni.get_profile_by_ID(Profile_web_address)
