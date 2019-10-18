@@ -30,7 +30,7 @@ set_token(My_token)
 #Now the profile will be philip
 philip = profile(Profile_web_address)
 ```
-### Access to the profile data and modifying it
+### Access to the profile data
 
 Several functions are available at profile level to provide access to the different profile data:
 
