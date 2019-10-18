@@ -28,7 +28,7 @@ Profile_web_address = "https://www.geni.com/people/Felipe-IV-el-Grande-rey-de-Es
 
 set_token(My_token)
 #Now the profile will be philip
-philip = profile(profile_web_address)
+philip = profile(Profile_web_address)
 ```
 ### Access to the profile data and modifying it
 
