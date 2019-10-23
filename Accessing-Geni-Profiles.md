@@ -82,8 +82,21 @@ db_geni.get_father_from_child(Profile_web_address)
 db_geni.get_mother_from_child(Profile_web_address)
 db_geni.get_parents_from_child(Profile_web_address)
 ```
-All functions will give 2 results, the first output are the internal ID of Geni (that you can use to access the profile) and the second output is the a "geni profile" instance of the profile 
+All functions will give 2 results, the first output are the internal ID of Geni (that you can use to access the profile) and the second output is the a "geni profile" instance of the profile.
 
+### Accessing stored events
+
+When accessing events, the output will be provided as an instance of the class "event_profile", which is described in the [event section](https://github.com/Thimxx/pyGenealogical-Tools/wiki/Events).
+```
+#Will provide a list with all events available for the profile
+philip.getEvents()
+#Will provide the specific event or None is the event is not stored
+philip.get_specific_event("birth")
+#Will provide the value of accuracy of the date of the specific event
+philip.get_accuracy_event("death")
+#Will provide the location of the specific event.
+philip.get_location_event("burial")
+```
 ### How to test without jeopardizing the public database
 
 There is a sandbox available in Geni which is used for testing of this sofware. I do encourage to use such database for testing, as it is not a production environment. In order to access the Sandbox just do the following (after creating your own account in the Sandbox, of course):
